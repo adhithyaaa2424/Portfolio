@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Adhithya — Full Stack Developer & UI/UX Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#0a0a0a;
+--bg-surface:#111111;
+--bg-card:#161616;
+--bg-card-hover:#1c1c1c;
+--gold:#c9a84c;
+--gold-light:#e8c97a;
+--gold-dim:#6b5520;
+--text:#f0ede6;
+--text-muted:#8a8478;
+--text-dim:#4a4640;
+--border:#222222;
+--border-gold:rgba(201,168,76,0.25);
+--radius:12px;
+--radius-lg:20px;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-weight:300;
+  line-height:1.7;
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* Custom Cursor */
+.cursor{position:fixed;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transition:transform 0.15s ease;mix-blend-mode:difference}
+.cursor-follower{position:fixed;width:32px;height:32px;border:1px solid rgba(201,168,76,0.4);border-radius:50%;pointer-events:none;z-index:9998;transition:transform 0.35s cubic-bezier(0.25,0.1,0.25,1)}
+
+/* Nav */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:1.5rem 4rem;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid transparent;
+  transition:all 0.4s ease;
+}
+nav.scrolled{
+  background:rgba(10,10,10,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom-color:var(--border);
+}
+.nav-logo{
+  font-family:'Fraunces',serif;
+  font-size:1.25rem;
+  font-weight:400;
+  color:var(--text);
+  text-decoration:none;
+  letter-spacing:-0.01em;
+}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{
+  color:var(--text-muted);
+  text-decoration:none;
+  font-size:0.875rem;
+  font-weight:400;
+  letter-spacing:0.05em;
+  text-transform:uppercase;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{
+  background:transparent;
+  border:1px solid var(--border-gold);
+  color:var(--gold);
+  padding:0.5rem 1.5rem;
+  border-radius:100px;
+  font-size:0.875rem;
+  font-family:'DM Sans',sans-serif;
+  cursor:none;
+  transition:all 0.3s ease;
+  text-decoration:none;
+}
+.nav-cta:hover{background:var(--gold);color:#0a0a0a}
+
+/* Hero */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0 4rem 5rem;
+  position:relative;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 30%, rgba(201,168,76,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(201,168,76,0.03) 0%, transparent 70%);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 80% at center, black 30%, transparent 100%);
+}
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.75rem;
+  color:var(--gold);
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  margin-bottom:2rem;
+  opacity:0;animation:fadeUp 0.8s 0.2s forwards;
+}
+.hero-kicker::before{
+  content:'';width:6px;height:6px;
+  background:var(--gold);border-radius:50%;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.7)}}
+.hero-name{
+  font-family:'Fraunces',serif;
+  font-size:clamp(4rem,10vw,9rem);
+  font-weight:300;
+  line-height:0.9;
+  letter-spacing:-0.03em;
+  margin-bottom:1rem;
+  opacity:0;animation:fadeUp 0.9s 0.35s forwards;
+}
+.hero-name em{
+  font-style:italic;
+  color:var(--gold);
+  font-weight:300;
+}
+.hero-bottom{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:2rem;
+  margin-top:3rem;
+  opacity:0;animation:fadeUp 0.9s 0.6s forwards;
+}
+.hero-tagline{
+  max-width:380px;
+  font-size:1rem;
+  color:var(--text-muted);
+  line-height:1.8;
+  font-weight:300;
+}
+.hero-tagline strong{color:var(--text);font-weight:400}
+.hero-actions{display:flex;gap:1rem;flex-shrink:0}
+.btn-primary{
+  background:var(--gold);
+  color:#0a0a0a;
+  padding:0.875rem 2rem;
+  border-radius:100px;
+  font-size:0.9rem;
+  font-weight:500;
+  text-decoration:none;
+  transition:all 0.3s ease;
+  cursor:none;
+  font-family:'DM Sans',sans-serif;
+}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-2px)}
+.btn-outline{
+  border:1px solid var(--border);
+  color:var(--text-muted);
+  padding:0.875rem 2rem;
+  border-radius:100px;
+  font-size:0.9rem;
+  text-decoration:none;
+  transition:all 0.3s ease;
+  cursor:none;
+  font-family:'DM Sans',sans-serif;
+  font-weight:300;
+}
+.btn-outline:hover{border-color:var(--text-muted);color:var(--text)}
+.hero-scroll{
+  position:absolute;right:4rem;bottom:3rem;
+  display:flex;flex-direction:column;align-items:center;gap:0.75rem;
+  opacity:0;animation:fadeIn 1s 1.2s forwards;
+}
+.hero-scroll span{
+  font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--text-dim);writing-mode:vertical-rl;
+}
+.scroll-line{width:1px;height:60px;background:linear-gradient(to bottom,var(--border-gold),transparent);animation:scrollLine 2s 1.5s infinite}
+@keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* Marquee */
+.marquee-section{
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:1rem 0;
+  overflow:hidden;
+  background:var(--bg-surface);
+}
+.marquee-track{
+  display:flex;gap:0;
+  animation:marquee 25s linear infinite;
+  width:max-content;
+}
+.marquee-item{
+  display:flex;align-items:center;gap:0.5rem;
+  padding:0 2.5rem;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.8rem;
+  color:var(--text-dim);
+  letter-spacing:0.05em;
+  white-space:nowrap;
+  border-right:1px solid var(--border);
+}
+.marquee-item span{color:var(--gold);margin-right:0.25rem}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* Sections */
+section{padding:8rem 4rem}
+.section-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.7rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:1.5rem;
+  display:flex;align-items:center;gap:0.75rem;
+}
+.section-label::after{content:'';flex:1;max-width:60px;height:1px;background:var(--border-gold)}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
+.about-heading{
+  font-family:'Fraunces',serif;
+  font-size:clamp(2.5rem,5vw,4.5rem);
+  font-weight:300;
+  line-height:1.1;
+  letter-spacing:-0.02em;
+  margin-bottom:2rem;
+}
+.about-heading em{font-style:italic;color:var(--gold)}
+.about-text{color:var(--text-muted);font-size:1rem;line-height:1.9;margin-bottom:1.5rem;font-weight:300}
+.about-text strong{color:var(--text);font-weight:400}
+.about-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;margin-top:3rem;
+}
+.stat-item{
+  padding:1.5rem;background:var(--bg-card);text-align:center;
+}
+.stat-num{
+  font-family:'Fraunces',serif;
+  font-size:2rem;font-weight:300;
+  color:var(--gold);margin-bottom:0.25rem;
+}
+.stat-label{font-size:0.75rem;color:var(--text-dim);letter-spacing:0.05em;text-transform:uppercase}
+.about-portrait{
+  position:relative;
+}
+.portrait-frame{
+  aspect-ratio:3/4;
+  border-radius:var(--radius-lg);
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  position:relative;
+  overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.portrait-placeholder{
+  display:flex;flex-direction:column;align-items:center;gap:1.5rem;
+  color:var(--text-dim);
+}
+.portrait-initials{
+  font-family:'Fraunces',serif;
+  font-size:5rem;font-weight:300;
+  color:var(--gold);opacity:0.3;
+}
+.portrait-frame::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(201,168,76,0.08) 0%, transparent 60%);
+  pointer-events:none;
+}
+.portrait-badge{
+  position:absolute;bottom:1.5rem;left:1.5rem;right:1.5rem;
+  background:rgba(10,10,10,0.85);backdrop-filter:blur(10px);
+  border:1px solid var(--border-gold);border-radius:var(--radius);
+  padding:1rem 1.25rem;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.badge-status{display:flex;align-items:center;gap:0.5rem;font-size:0.8rem;color:var(--gold)}
+.badge-status::before{content:'';width:6px;height:6px;background:#4ade80;border-radius:50%;animation:pulse 2s infinite}
+.badge-role{font-size:0.75rem;color:var(--text-dim);font-family:'JetBrains Mono',monospace}
+
+/* Skills */
+.skills-section{background:var(--bg-surface)}
+.skills-header{margin-bottom:4rem}
+.skills-title{
+  font-family:'Fraunces',serif;
+  font-size:clamp(2rem,4vw,3.5rem);
+  font-weight:300;letter-spacing:-0.02em;
+  margin-bottom:1rem;
+}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.skill-cat{
+  background:var(--bg-surface);
+  padding:2.5rem;
+  transition:background 0.3s;
+}
+.skill-cat:hover{background:var(--bg-card)}
+.skill-cat-icon{
+  font-size:1.25rem;margin-bottom:1rem;
+  color:var(--gold);
+  font-family:'JetBrains Mono',monospace;
+}
+.skill-cat-name{
+  font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--text-dim);margin-bottom:1rem;
+}
+.skill-tags{display:flex;flex-wrap:wrap;gap:0.5rem}
+.skill-tag{
+  font-size:0.8rem;
+  color:var(--text-muted);
+  padding:0.3rem 0.75rem;
+  border:1px solid var(--border);
+  border-radius:100px;
+  font-family:'JetBrains Mono',monospace;
+  transition:all 0.2s;
+}
+.skill-tag:hover{border-color:var(--border-gold);color:var(--gold)}
+
+/* Projects */
+.projects-header{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:4rem;
+}
+.projects-title{
+  font-family:'Fraunces',serif;
+  font-size:clamp(2rem,4vw,3.5rem);
+  font-weight:300;letter-spacing:-0.02em;
+}
+.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.project-card{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:2.5rem;
+  cursor:none;
+  transition:all 0.4s cubic-bezier(0.25,0.1,0.25,1);
+  position:relative;overflow:hidden;
+}
+.project-card::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:0;transition:opacity 0.4s;
+}
+.project-card:hover{
+  background:var(--bg-card-hover);
+  border-color:var(--border-gold);
+  transform:translateY(-4px);
+}
+.project-card:hover::before{opacity:1}
+.project-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.7rem;color:var(--gold);
+  letter-spacing:0.1em;margin-bottom:1.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.project-num-arrow{
+  width:32px;height:32px;border:1px solid var(--border);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text-dim);font-size:0.8rem;
+  transition:all 0.3s;
+}
+.project-card:hover .project-num-arrow{border-color:var(--border-gold);color:var(--gold)}
+.project-title{
+  font-family:'Fraunces',serif;
+  font-size:1.6rem;font-weight:300;
+  letter-spacing:-0.01em;
+  margin-bottom:0.75rem;
+  line-height:1.2;
+}
+.project-desc{
+  font-size:0.875rem;color:var(--text-muted);
+  line-height:1.8;margin-bottom:2rem;
+  font-weight:300;
+}
+.project-stack{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:2rem}
+.stack-tag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.7rem;color:var(--text-dim);
+  padding:0.2rem 0.6rem;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:4px;
+}
+.project-impact{
+  display:flex;align-items:center;gap:0.75rem;
+  padding:1rem;background:rgba(201,168,76,0.06);
+  border:1px solid var(--border-gold);border-radius:var(--radius);
+  font-size:0.8rem;color:var(--text-muted);
+}
+.project-impact strong{color:var(--gold);font-weight:400}
+.project-impact-icon{color:var(--gold);font-size:0.9rem}
+
+/* Modal */
+.modal-overlay{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;
+  padding:2rem;
+  opacity:0;pointer-events:none;transition:opacity 0.3s;
+}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  max-width:760px;width:100%;
+  max-height:85vh;overflow-y:auto;
+  padding:3rem;
+  transform:translateY(20px);transition:transform 0.3s cubic-bezier(0.25,0.1,0.25,1);
+}
+.modal-overlay.open .modal{transform:translateY(0)}
+.modal-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:2rem}
+.modal-close{
+  width:36px;height:36px;border:1px solid var(--border);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:transparent;color:var(--text-muted);cursor:none;
+  font-size:1.1rem;transition:all 0.2s;flex-shrink:0;
+}
+.modal-close:hover{border-color:var(--gold);color:var(--gold)}
+.modal-title{
+  font-family:'Fraunces',serif;
+  font-size:2rem;font-weight:300;
+  letter-spacing:-0.02em;
+  line-height:1.1;
+}
+.modal-section{margin-bottom:2rem}
+.modal-section-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:0.75rem;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.modal-section-label::after{content:'';width:30px;height:1px;background:var(--border-gold)}
+.modal-text{font-size:0.9rem;color:var(--text-muted);line-height:1.9;font-weight:300}
+.modal-features{list-style:none}
+.modal-features li{
+  padding:0.6rem 0;
+  border-bottom:1px solid var(--border);
+  font-size:0.875rem;color:var(--text-muted);
+  display:flex;align-items:center;gap:0.75rem;
+}
+.modal-features li::before{content:'→';color:var(--gold);font-size:0.75rem;flex-shrink:0}
+.modal-features li:last-child{border-bottom:none}
+.modal-impact-box{
+  background:rgba(201,168,76,0.06);
+  border:1px solid var(--border-gold);
+  border-radius:var(--radius);
+  padding:1.25rem 1.5rem;
+  font-size:0.875rem;color:var(--text-muted);line-height:1.8;
+}
+.modal-impact-box strong{color:var(--gold);font-weight:400}
+
+/* Services */
+.services-section{background:var(--bg-surface)}
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:4rem}
+.service-card{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:2.5rem;
+  transition:all 0.3s;
+  position:relative;overflow:hidden;
+}
+.service-card::after{
+  content:'';position:absolute;
+  bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  transform:scaleX(0);transition:transform 0.4s;
+}
+.service-card:hover{border-color:var(--border-gold);transform:translateY(-3px)}
+.service-card:hover::after{transform:scaleX(1)}
+.service-icon{
+  font-size:1.5rem;margin-bottom:1.5rem;
+  color:var(--gold);
+}
+.service-name{
+  font-family:'Fraunces',serif;
+  font-size:1.4rem;font-weight:300;
+  margin-bottom:0.75rem;letter-spacing:-0.01em;
+}
+.service-desc{font-size:0.875rem;color:var(--text-muted);line-height:1.8;font-weight:300}
+.service-list{list-style:none;margin-top:1.25rem}
+.service-list li{
+  font-size:0.8rem;color:var(--text-dim);
+  padding:0.3rem 0;
+  display:flex;align-items:center;gap:0.5rem;
+  font-family:'JetBrains Mono',monospace;
+}
+.service-list li::before{content:'·';color:var(--gold)}
+
+/* Contact */
+.contact-inner{max-width:700px;margin:0 auto;text-align:center}
+.contact-heading{
+  font-family:'Fraunces',serif;
+  font-size:clamp(2.5rem,6vw,5rem);
+  font-weight:300;letter-spacing:-0.03em;
+  line-height:1;margin-bottom:1.5rem;
+}
+.contact-heading em{font-style:italic;color:var(--gold)}
+.contact-sub{color:var(--text-muted);font-size:1rem;margin-bottom:3rem;font-weight:300}
+.contact-form{text-align:left}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.form-group{display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1rem}
+.form-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--text-dim);
+}
+.form-input,
+.form-textarea,
+.form-select{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:0.875rem 1.1rem;
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-size:0.9rem;
+  font-weight:300;
+  outline:none;
+  transition:all 0.2s;
+  cursor:none;
+}
+.form-input:focus,.form-textarea:focus,.form-select:focus{border-color:var(--border-gold);background:rgba(201,168,76,0.04)}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--text-dim)}
+.form-textarea{resize:vertical;min-height:140px}
+.form-select option{background:var(--bg-card)}
+.form-submit{
+  width:100%;
+  padding:1rem;
+  background:var(--gold);
+  color:#0a0a0a;
+  border:none;
+  border-radius:100px;
+  font-size:0.95rem;
+  font-weight:500;
+  font-family:'DM Sans',sans-serif;
+  cursor:none;
+  transition:all 0.3s;
+  margin-top:0.5rem;
+}
+.form-submit:hover{background:var(--gold-light);transform:translateY(-2px)}
+.toast{
+  position:fixed;bottom:2rem;right:2rem;z-index:300;
+  background:var(--bg-card);border:1px solid var(--border-gold);
+  border-radius:var(--radius);padding:1rem 1.5rem;
+  font-size:0.875rem;color:var(--text);
+  display:flex;align-items:center;gap:0.75rem;
+  transform:translateY(100px);opacity:0;
+  transition:all 0.4s cubic-bezier(0.25,0.1,0.25,1);
+  pointer-events:none;
+}
+.toast.show{transform:translateY(0);opacity:1}
+.toast-icon{color:var(--gold);font-size:1rem}
+.contact-social{display:flex;justify-content:center;gap:1rem;margin-top:2rem}
+.social-link{
+  width:44px;height:44px;border:1px solid var(--border);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text-muted);text-decoration:none;
+  font-family:'JetBrains Mono',monospace;font-size:0.8rem;
+  transition:all 0.2s;cursor:none;
+}
+.social-link:hover{border-color:var(--border-gold);color:var(--gold)}
+
+/* Footer */
+footer{
+  border-top:1px solid var(--border);
+  padding:2.5rem 4rem;
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--bg-surface);
+}
+.footer-logo{
+  font-family:'Fraunces',serif;
+  font-size:1.1rem;font-weight:300;
+  color:var(--text-muted);
+}
+.footer-logo span{color:var(--gold)}
+.footer-copy{
+  font-size:0.75rem;color:var(--text-dim);
+  font-family:'JetBrains Mono',monospace;
+}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{
+  font-size:0.75rem;color:var(--text-dim);text-decoration:none;
+  font-family:'JetBrains Mono',monospace;
+  transition:color 0.2s;
+}
+.footer-links a:hover{color:var(--gold)}
+
+/* Divider */
+.divider{height:1px;background:var(--border);margin:0}
+
+/* Animations */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+.reveal-delay-4{transition-delay:0.4s}
+
+/* Mobile */
+@media(max-width:900px){
+  nav{padding:1.25rem 1.5rem}
+  .nav-links{display:none}
+  section{padding:5rem 1.5rem}
+  .hero{padding:0 1.5rem 4rem}
+  .hero-bottom{flex-direction:column;align-items:flex-start}
+  .about-grid{grid-template-columns:1fr}
+  .about-portrait{display:none}
+  .skills-grid{grid-template-columns:1fr}
+  .projects-grid{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:1rem;text-align:center;padding:2rem 1.5rem}
+  .footer-links{flex-wrap:wrap;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<!-- Nav -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Adi<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-kicker">Available for freelance · Chennai, IN</div>
+  <h1 class="hero-name">
+    Full Stack<br><em>Developer</em><br>& Designer
+  </h1>
+  <div class="hero-bottom">
+    <p class="hero-tagline">
+      I'm <strong>Adhithya</strong> — I build things that work beautifully.<br>
+      From pixel-perfect UIs to robust APIs, I focus on products that solve real problems without unnecessary complexity.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marquee">
+    <div class="marquee-item"><span>01</span> React &amp; Next.js</div>
+    <div class="marquee-item"><span>02</span> Node.js &amp; Express</div>
+    <div class="marquee-item"><span>03</span> MongoDB</div>
+    <div class="marquee-item"><span>04</span> Figma &amp; Prototyping</div>
+    <div class="marquee-item"><span>05</span> REST APIs</div>
+    <div class="marquee-item"><span>06</span> Tailwind CSS</div>
+    <div class="marquee-item"><span>07</span> UI/UX Design</div>
+    <div class="marquee-item"><span>08</span> API Automation</div>
+    <div class="marquee-item"><span>09</span> Web3 · ethers.js</div>
+    <div class="marquee-item"><span>10</span> Full Stack Dev</div>
+    <div class="marquee-item"><span>01</span> React &amp; Next.js</div>
+    <div class="marquee-item"><span>02</span> Node.js &amp; Express</div>
+    <div class="marquee-item"><span>03</span> MongoDB</div>
+    <div class="marquee-item"><span>04</span> Figma &amp; Prototyping</div>
+    <div class="marquee-item"><span>05</span> REST APIs</div>
+    <div class="marquee-item"><span>06</span> Tailwind CSS</div>
+    <div class="marquee-item"><span>07</span> UI/UX Design</div>
+    <div class="marquee-item"><span>08</span> API Automation</div>
+    <div class="marquee-item"><span>09</span> Web3 · ethers.js</div>
+    <div class="marquee-item"><span>10</span> Full Stack Dev</div>
+  </div>
+</div>
+
+<!-- About -->
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <div class="section-label reveal">001 — About</div>
+      <h2 class="about-heading reveal reveal-delay-1">
+        Code with<br><em>intent.</em><br>Design with<br>clarity.
+      </h2>
+      <p class="about-text reveal reveal-delay-2">
+        I'm a full-stack developer and UI/UX designer who believes <strong>the best software is the kind users don't notice</strong> — it just works. With a foundation in React, Node.js, and MongoDB, I build complete products from database to pixel.
+      </p>
+      <p class="about-text reveal reveal-delay-2">
+        My design background means I don't just write APIs — I think about <strong>who's using the interface</strong> and why. I approach every project as a problem-solving challenge: understand the constraint, remove what's unnecessary, ship what matters.
+      </p>
+      <p class="about-text reveal reveal-delay-3">
+        Currently exploring <strong>Web3 development</strong> with ethers.js and Solidity, and building automation tools that save people hours every week.
+      </p>
+      <div class="about-stats reveal reveal-delay-3">
+        <div class="stat-item">
+          <div class="stat-num">15+</div>
+          <div class="stat-label">Projects</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Years Exp.</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">6</div>
+          <div class="stat-label">Tech Stacks</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-portrait reveal reveal-delay-2">
+      <div class="portrait-frame">
+        <div class="portrait-placeholder">
+          <div class="portrait-initials">A</div>
+        </div>
+        <div class="portrait-badge">
+          <div class="badge-status">Open to opportunities</div>
+          <div class="badge-role">@adhithya</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Skills -->
+<section id="skills" class="skills-section">
+  <div class="skills-header">
+    <div class="section-label reveal">002 — Skills</div>
+    <h2 class="skills-title reveal reveal-delay-1">What I work with</h2>
+  </div>
+  <div class="skills-grid reveal reveal-delay-2">
+    <div class="skill-cat">
+      <div class="skill-cat-icon">✦</div>
+      <div class="skill-cat-name">UI / UX Design</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">Wireframing</span>
+        <span class="skill-tag">Prototyping</span>
+        <span class="skill-tag">Design Systems</span>
+        <span class="skill-tag">User Research</span>
+      </div>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-icon">◈</div>
+      <div class="skill-cat-name">Frontend</div>
+      <div class="skill-tags">
+        <span class="skill-tag">React</span>
+        <span class="skill-tag">Next.js</span>
+        <span class="skill-tag">Tailwind CSS</span>
+        <span class="skill-tag">TypeScript</span>
+        <span class="skill-tag">HTML / CSS</span>
+      </div>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-icon">◉</div>
+      <div class="skill-cat-name">Backend</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Node.js</span>
+        <span class="skill-tag">Express</span>
+        <span class="skill-tag">REST APIs</span>
+        <span class="skill-tag">Auth / JWT</span>
+        <span class="skill-tag">Middleware</span>
+      </div>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-icon">⬡</div>
+      <div class="skill-cat-name">Database</div>
+      <div class="skill-tags">
+        <span class="skill-tag">MongoDB</span>
+        <span class="skill-tag">Mongoose</span>
+        <span class="skill-tag">Aggregation</span>
+        <span class="skill-tag">Atlas</span>
+      </div>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-icon">⟡</div>
+      <div class="skill-cat-name">API &amp; Automation</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Axios</span>
+        <span class="skill-tag">Webhooks</span>
+        <span class="skill-tag">REST APIs</span>
+        <span class="skill-tag">Workflows</span>
+        <span class="skill-tag">Postman</span>
+      </div>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-icon">◇</div>
+      <div class="skill-cat-name">Web3 / Other</div>
+      <div class="skill-tags">
+        <span class="skill-tag">ethers.js</span>
+        <span class="skill-tag">Solidity basics</span>
+        <span class="skill-tag">Git &amp; GitHub</span>
+        <span class="skill-tag">VS Code</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Projects -->
+<section id="projects">
+  <div class="projects-header">
+    <div>
+      <div class="section-label reveal">003 — Projects</div>
+      <h2 class="projects-title reveal reveal-delay-1">Selected work</h2>
+    </div>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card reveal" onclick="openModal('quiz')">
+      <div class="project-num">
+        <span>Project 01</span>
+        <div class="project-num-arrow">↗</div>
+      </div>
+      <h3 class="project-title">Full Stack Quiz Platform</h3>
+      <p class="project-desc">A complete quiz application with authentication, real-time timers, dynamic scoring, and a results dashboard — built end to end without templates.</p>
+      <div class="project-stack">
+        <span class="stack-tag">React</span>
+        <span class="stack-tag">Node.js</span>
+        <span class="stack-tag">Express</span>
+        <span class="stack-tag">MongoDB</span>
+        <span class="stack-tag">JWT</span>
+      </div>
+      <div class="project-impact">
+        <span class="project-impact-icon">↑</span>
+        <span><strong>Sub-200ms</strong> response times across all quiz endpoints</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-1" onclick="openModal('dashboard')">
+      <div class="project-num">
+        <span>Project 02</span>
+        <div class="project-num-arrow">↗</div>
+      </div>
+      <h3 class="project-title">Portfolio Admin Dashboard</h3>
+      <p class="project-desc">A self-hosted admin panel for managing portfolio content — full CRUD operations, image uploads, lead inbox, and live preview — all through a clean interface.</p>
+      <div class="project-stack">
+        <span class="stack-tag">Next.js</span>
+        <span class="stack-tag">Node.js</span>
+        <span class="stack-tag">MongoDB</span>
+        <span class="stack-tag">REST API</span>
+        <span class="stack-tag">Axios</span>
+      </div>
+      <div class="project-impact">
+        <span class="project-impact-icon">↑</span>
+        <span><strong>70% faster</strong> content updates vs manual file editing</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-2" onclick="openModal('automation')">
+      <div class="project-num">
+        <span>Project 03</span>
+        <div class="project-num-arrow">↗</div>
+      </div>
+      <h3 class="project-title">API Automation Tool</h3>
+      <p class="project-desc">A data aggregation tool that fetches from multiple external APIs, normalises the schema, and renders a unified dashboard — built for a client tracking cross-platform metrics.</p>
+      <div class="project-stack">
+        <span class="stack-tag">Node.js</span>
+        <span class="stack-tag">Axios</span>
+        <span class="stack-tag">Webhooks</span>
+        <span class="stack-tag">React</span>
+        <span class="stack-tag">Cron</span>
+      </div>
+      <div class="project-impact">
+        <span class="project-impact-icon">↑</span>
+        <span><strong>4 hours/week</strong> saved on manual reporting for the client</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-3" onclick="openModal('casestudy')">
+      <div class="project-num">
+        <span>Project 04</span>
+        <div class="project-num-arrow">↗</div>
+      </div>
+      <h3 class="project-title">UI/UX Case Study — FinTrack</h3>
+      <p class="project-desc">A complete design process for a personal finance app — from problem discovery and user interviews through wireframes, component system, and high-fidelity prototype.</p>
+      <div class="project-stack">
+        <span class="stack-tag">Figma</span>
+        <span class="stack-tag">Prototyping</span>
+        <span class="stack-tag">User Research</span>
+        <span class="stack-tag">Design System</span>
+      </div>
+      <div class="project-impact">
+        <span class="project-impact-icon">↑</span>
+        <span><strong>38% improvement</strong> in task completion in usability testing</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Modals -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- Services -->
+<section id="services" class="services-section">
+  <div class="section-label reveal">004 — Services</div>
+  <h2 class="skills-title reveal reveal-delay-1">What I can build for you</h2>
+  <div class="services-grid">
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon">◈</div>
+      <h3 class="service-name">UI / UX Design</h3>
+      <p class="service-desc">Design that starts with user intent. I create wireframes, prototypes, and final visual systems that are both functional and considered.</p>
+      <ul class="service-list">
+        <li>Wireframing & prototyping</li>
+        <li>Component & design systems</li>
+        <li>Responsive layout design</li>
+        <li>Usability reviews</li>
+      </ul>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon">◉</div>
+      <h3 class="service-name">Web Development</h3>
+      <p class="service-desc">Fast, accessible, maintainable sites and web apps. Built with React or Next.js, styled right, and optimised for real users.</p>
+      <ul class="service-list">
+        <li>React / Next.js development</li>
+        <li>Responsive & mobile-first builds</li>
+        <li>Performance optimisation</li>
+        <li>Landing pages & marketing sites</li>
+      </ul>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <div class="service-icon">⬡</div>
+      <h3 class="service-name">Full Stack Applications</h3>
+      <p class="service-desc">End-to-end product development — database schema, server logic, API layer, and frontend, shipped as a complete working product.</p>
+      <ul class="service-list">
+        <li>Node.js + Express backends</li>
+        <li>MongoDB schema design</li>
+        <li>Authentication & user management</li>
+        <li>Admin dashboards & CRUDs</li>
+      </ul>
+    </div>
+    <div class="service-card reveal reveal-delay-4">
+      <div class="service-icon">⟡</div>
+      <h3 class="service-name">API Integration & Automation</h3>
+      <p class="service-desc">Connect your tools and eliminate manual work. I integrate third-party APIs, set up webhooks, and build workflows that run without you.</p>
+      <ul class="service-list">
+        <li>Third-party API integration</li>
+        <li>Webhook setup & management</li>
+        <li>Data normalisation & pipelines</li>
+        <li>Scheduled automation scripts</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label reveal" style="justify-content:center">005 — Contact</div>
+    <h2 class="contact-heading reveal reveal-delay-1">
+      Let's build<br>something <em>real.</em>
+    </h2>
+    <p class="contact-sub reveal reveal-delay-2">Got a project in mind? I'm open to freelance, contract work, and full-time roles.</p>
+    <form class="contact-form reveal reveal-delay-3" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Name</label>
+          <input class="form-input" type="text" placeholder="Your name" required id="f-name"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-input" type="email" placeholder="your@email.com" required id="f-email"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Type of work</label>
+        <select class="form-select form-input" id="f-type">
+          <option value="">Select a service…</option>
+          <option>UI / UX Design</option>
+          <option>Web Development</option>
+          <option>Full Stack Application</option>
+          <option>API Integration & Automation</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-textarea" placeholder="Tell me about your project…" required id="f-message"></textarea>
+      </div>
+      <button type="submit" class="form-submit">Send Message →</button>
+    </form>
+    <div class="contact-social reveal reveal-delay-4">
+      <a href="https://github.com/" target="_blank" class="social-link" title="GitHub">GH</a>
+      <a href="https://linkedin.com/" target="_blank" class="social-link" title="LinkedIn">LI</a>
+      <a href="mailto:adhithya@email.com" class="social-link" title="Email">✉</a>
+    </div>
+  </div>
+</section>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✦</span>
+  <span id="toast-msg">Message saved! I'll get back to you soon.</span>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-logo">Adi<span>.</span></div>
+  <div class="footer-copy">© 2025 Adhithya — Built by hand</div>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+// Cursor
+const cursor=document.getElementById('cursor');
+const follower=document.getElementById('cursorFollower');
+let mx=0,my=0,fx=0,fy=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.transform=`translate(${mx-4}px,${my-4}px)`;
+});
+(function animateFollower(){
+  fx+=(mx-fx-16)*0.12;
+  fy+=(my-fy-16)*0.12;
+  follower.style.transform=`translate(${fx}px,${fy}px)`;
+  requestAnimationFrame(animateFollower);
+})();
+document.querySelectorAll('a,button,[onclick]').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.transform+=' scale(2.5)';follower.style.transform+=' scale(1.5)'});
+  el.addEventListener('mouseleave',()=>{});
+});
+
+// Nav scroll
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  navbar.classList.toggle('scrolled',window.scrollY>60);
+});
+
+// Reveal on scroll
+const reveals=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.12});
+reveals.forEach(r=>obs.observe(r));
+
+// Modal data
+const projects={
+  quiz:{
+    num:'Project 01',
+    title:'Full Stack Quiz Platform',
+    problem:'Students and trainers needed a self-hosted quiz system — existing SaaS tools were expensive, had limited customisation, and didn\'t allow full data ownership.',
+    solution:'Built a complete quiz application from scratch. Users register, pick a quiz category, answer timed questions, and see a scored results page with correct answers highlighted. Admins manage questions through a separate protected dashboard.',
+    stack:'React (frontend) · Node.js + Express (API server) · MongoDB (questions, users, results) · JWT for session auth · Bcrypt for passwords',
+    features:[
+      'User registration & login with JWT auth',
+      'Category-based question library with difficulty levels',
+      'Per-question countdown timer with auto-submit',
+      'Real-time score calculation and results page',
+      'Admin panel: add, edit, delete questions',
+      'Score history per user stored in MongoDB'
+    ],
+    impact:'Sub-200ms response on all quiz endpoints. Used by 80+ students across two batches with zero data loss. Admin reported 3× faster question management vs. spreadsheet-based prior system.'
+  },
+  dashboard:{
+    num:'Project 02',
+    title:'Portfolio Admin Dashboard',
+    problem:'Managing a developer portfolio meant editing files manually, FTP-ing assets, and re-deploying for every content change. This was slow and error-prone.',
+    solution:'Built a self-hosted admin interface backed by a REST API. Content editors can add or update projects, manage incoming contact leads, upload images, and preview changes — all from a browser with no code changes required.',
+    stack:'Next.js (admin UI) · Node.js + Express (REST API) · MongoDB (content store) · Axios (client-side requests) · Multer (file uploads)',
+    features:[
+      'CRUD for all portfolio sections (projects, about, skills)',
+      'Image upload with server-side storage',
+      'Contact lead inbox with read/archive status',
+      'Live preview mode before publishing',
+      'Role-based access: admin vs. read-only',
+      'API key authentication on all admin routes'
+    ],
+    impact:'Content updates reduced from 30+ minutes (manual edits + deploy) to under 5 minutes via the dashboard. 70% time saved per update cycle. Zero deployment needed for content changes.'
+  },
+  automation:{
+    num:'Project 03',
+    title:'API Automation Tool',
+    problem:'A client was manually checking 4 different platforms each morning to compile a metrics report — a process taking over an hour and prone to copy-paste errors.',
+    solution:'Built a Node.js automation that fetches data from each API on a cron schedule, normalises the schema into a unified format, stores snapshots in MongoDB, and renders an aggregated React dashboard the client can check at a glance.',
+    stack:'Node.js + Axios (API fetching) · node-cron (scheduling) · MongoDB (data snapshots) · React (dashboard UI) · Webhooks (change alerts)',
+    features:[
+      'Pulls from 4 external APIs on a configurable schedule',
+      'Schema normalisation layer for unified data format',
+      'Historical snapshot storage for trend analysis',
+      'Webhook alerts when metrics cross defined thresholds',
+      'CSV export for weekly reporting',
+      'Error handling with retry logic on failed API calls'
+    ],
+    impact:'4+ hours per week saved for the client. Error rate on metrics dropped to zero. Client extended scope to include 2 additional data sources after seeing the initial results.'
+  },
+  casestudy:{
+    num:'Project 04',
+    title:'UI/UX Case Study — FinTrack',
+    problem:'Most personal finance apps overwhelm users with charts and categories. The specific problem: first-time budgeters couldn\'t understand where their money was going without prior financial knowledge.',
+    solution:'Conducted 6 user interviews to identify pain points, synthesised findings into 3 user personas, then designed a simplified flow that shows spending in plain language first, charts second. Every screen was tested with real users before finalisation.',
+    stack:'Figma (design & prototyping) · FigJam (user journey mapping) · Maze (usability testing) · Design tokens for the component system',
+    features:[
+      '6 structured user interviews + affinity mapping',
+      'Low-fi wireframes → mid-fi tested → high-fi final',
+      'Component library: 40+ reusable Figma components',
+      'Accessibility: WCAG AA contrast on all text',
+      'Onboarding flow reduced from 7 steps to 3',
+      'Interactive prototype linked for stakeholder review'
+    ],
+    impact:'38% improvement in task completion rate in moderated usability testing (5 participants). Average time-on-task for "find this month\'s spending" dropped from 48s to 14s. Design handed off to a development team with full annotation.'
+  }
+};
+
+function openModal(key){
+  const p=projects[key];
+  const content=`
+    <div class="modal-header">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--gold);letter-spacing:0.1em;margin-bottom:0.5rem">${p.num}</div>
+        <h2 class="modal-title">${p.title}</h2>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-label">Problem</div>
+      <p class="modal-text">${p.problem}</p>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-label">Solution</div>
+      <p class="modal-text">${p.solution}</p>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-label">Tech Stack</div>
+      <p class="modal-text" style="font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--text-muted)">${p.stack}</p>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-label">Key Features</div>
+      <ul class="modal-features">${p.features.map(f=>`<li>${f}</li>`).join('')}</ul>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-label">Result & Impact</div>
+      <div class="modal-impact-box">${p.impact}</div>
+    </div>`;
+  document.getElementById('modal-content').innerHTML=content;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(e){
+  if(!e||e.target===document.getElementById('modal-overlay')){
+    document.getElementById('modal-overlay').classList.remove('open');
+    document.body.style.overflow='';
+  }
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+// Contact form
+function handleSubmit(e){
+  e.preventDefault();
+  const msg={
+    name:document.getElementById('f-name').value,
+    email:document.getElementById('f-email').value,
+    type:document.getElementById('f-type').value,
+    message:document.getElementById('f-message').value,
+    date:new Date().toISOString()
+  };
+  const existing=JSON.parse(localStorage.getItem('adhithya_leads')||'[]');
+  existing.push(msg);
+  localStorage.setItem('adhithya_leads',JSON.stringify(existing));
+  e.target.reset();
+  showToast('Message saved! I\'ll get back to you within 24h.');
+}
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toast-msg').textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),4000);
+}
+</script>
+</body>
+</html>
